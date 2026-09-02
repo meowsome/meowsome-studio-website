@@ -61,7 +61,7 @@ index: true
                     <section class="grow">
                         <div class="p1 slidein4">
                             <a href="{{ topsong.url }}" target="_blank" class="container">
-                                <article class="card ripple-button-light square left" style="background:linear-gradient({% if topsong.artwork != '' %}rgba(0,0,0,0.0),rgba(0,0,0,0.0),rgba(0,0,0,0.6),rgba(0,0,0,0.75)),url('{{ topsong.artwork }}'){% else %}rgba(252,60,68,0.65), rgba(252,60,68,0.9)){% endif %} center;background-size:cover;">
+                                <article class="card ripple-button-light square left" style="background:linear-gradient({% if topsong.artwork != '' %}rgba(0,0,0,0.0),rgba(0,0,0,0.0),rgba(0,0,0,0.6),rgba(0,0,0,0.75)),url('{% imageUrl topsong.artwork %}'){% else %}rgba(252,60,68,0.65), rgba(252,60,68,0.9)){% endif %} center;background-size:cover;">
                                     <div class="p2 wrapper-vertical bottom">
                                         <p><i class="fa-solid fa-music"></i>&nbsp;&nbsp;Listened to <b>{{ topsong.artist }}</b></p>
                                     </div>
@@ -75,7 +75,7 @@ index: true
             <section class="grow">
                 <div class="p1 slidein5">
                     <a href="{{ tweet.url }}" target="_blank" class="container">
-                        <article class="card ripple-button-light square left" style="background:linear-gradient({% if tweet.image != '' %}rgba(0,0,0,0.0),rgba(0,0,0,0.0),rgba(0,0,0,0.6),rgba(0,0,0,0.75)),url('{{ tweet.image }}'){% else %}rgba(29,161,242,0.65), rgba(29,161,242,0.9)){% endif %} center;background-size:cover;">
+                        <article class="card ripple-button-light square left" style="background:linear-gradient({% if tweet.image != '' %}rgba(0,0,0,0.0),rgba(0,0,0,0.0),rgba(0,0,0,0.6),rgba(0,0,0,0.75)),url('{% imageUrl tweet.image %}'){% else %}rgba(29,161,242,0.65), rgba(29,161,242,0.9)){% endif %} center;background-size:cover;">
                             {% if tweet %}
                                 <div class="p2 wrapper-vertical bottom">
                                     <p><i class="fa-brands fa-twitter"></i>&nbsp;&nbsp;Tweeted <b>{{ tweet.content }}</b></p>
