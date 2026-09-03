@@ -8,7 +8,7 @@ link: contact
 <section class="center">
     <article class="card w6 foreground slidein1">
         <div class="p3 wrapper-vertical margin-below">
-            <p>Inquire about collaborating on a project, or just say hello!</p>
+            <p>Interested in collaborating on a project such as a website, bot, or something else? So am I! Let's talk about your idea!</p>
 
             <section class="w10">
                 <div class="p1 wrapper-horizontal">
@@ -28,11 +28,17 @@ link: contact
 
             <form name="contact" method="POST" class="margin-below ignore-mobile-wrapper-fixing" netlify>
                 <div>
-                    <label for="name">Name</label>
-                    <input type="text" name="name" id="name" required>
-
-                    <label for="email">Email</label>
-                    <input type="email" name="email" id="email" required>
+                    <div class="wrapper-horizontal w10">
+                        <div class="w45">
+                            <label for="name">Name</label>
+                            <input type="text" name="name" id="name" required>
+                        </div>
+                        <div class="w05"></div>
+                        <div class="w5">
+                            <label for="email">Email</label>
+                            <input type="email" name="email" id="email" required>
+                        </div>
+                    </div>
 
                     <label for="message">Message</label>
                     <textarea rows="4" name="message" id="message" required></textarea>

@@ -191,6 +191,10 @@ ul li {
     text-align: center;
 }
 
+.w05 {
+    width: 5%;
+}
+
 .w1 {
     width: 10%;
 }
@@ -205,6 +209,10 @@ ul li {
 
 .w4 {
     width: 40%;
+}
+
+.w45 {
+    width: 45%;
 }
 
 .w5 {
@@ -644,10 +652,12 @@ a.pill.accent {
         font-size: 40px;
     }
 
+    .w05,
     .w1,
     .w2,
     .w3,
     .w4,
+    .w45,
     .w5,
     .w6,
     .w7,
