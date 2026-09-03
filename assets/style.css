@@ -310,7 +310,8 @@ footer {
 }
 
 .foreground.card,
-.projects article {
+.projects article,
+.accent.card {
     margin-bottom: 1em;
 }
 
@@ -337,6 +338,10 @@ img {
 
 .card h4 {
     margin-bottom: 8px;
+}
+
+.card.accent h4 {
+    margin-bottom: 0px;
 }
 
 .project a img {

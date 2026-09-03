@@ -8,6 +8,7 @@ dates: {
     released: Jun 2022
 }
 technologies: [Android Studio, HTTP Toolkit, Plotly, Pandas, Numpy, Leaflet, Express, React]
+checkitoutlink: https://barq.meowso.me
 links: [
     {
         title: Report,

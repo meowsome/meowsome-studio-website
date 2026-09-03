@@ -22,7 +22,26 @@
 
             <div class="w3">
                 <div class="p1">
-                    <article class="slidein3 card foreground w10">
+                    {% if checkitoutlink %}
+                        <article class="slidein3">
+                            <a href="{{ checkitoutlink }}" target="_blank" class="container">
+                                <div class="card ripple-button-light accent">
+                                    <div class="p3">
+                                        <div class="wrapper-horizontal w10 ignore-mobile-wrapper-fixing">
+                                            <div class="w7">
+                                                <h4>Check It Out</h4>
+                                            </div>
+                                            <div class="w3 right">
+                                                <h4><i class="fa-solid fa-up-right-from-square"></i></h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+                    {% endif %}
+
+                    <article class="slidein4 card foreground w10">
                         <div class="wrapper-vertical p3 margin-below">
                             <div class="wrapper-horizontal w10 ignore-mobile-wrapper-fixing">
                                 <div class="w6">
@@ -44,7 +63,7 @@
                     </article>
 
                     {% if technologies %}
-                        <article class="slidein4 card foreground w10">
+                        <article class="slidein5 card foreground w10">
                             <div class="wrapper-vertical p3">
                                 <div class="wrapper-vertical margin-below">
                                     <h5>Technologies</h5>
@@ -61,7 +80,7 @@
                     {% endif %}
 
                     {% if links %}
-                        <article class="slidein5 card foreground w10">
+                        <article class="slidein6 card foreground w10">
                             <div class="wrapper-vertical p3">
                                 <div class="links wrapper-vertical margin-below">
                                     <h5>Links</h5>
@@ -81,7 +100,7 @@
 </section>
 
 {% if headerImage %}
-    <section class="w10 slidein6">
+    <section class="w10 slidein7">
         <div class="p2 project center container">
             <a href="/assets/images/portfolio/{{ headerImage }}" target="_blank" class="ripple-button-light w9">
                 <img class="w10" src="/assets/images/portfolio/{{ headerImage }}">
@@ -90,7 +109,7 @@
     </section>
     <section class="wrapper-horizontal center alt-left project margin-below">
         {% for image in images %}
-            <div class="w3 slidein{{ forloop.index | plus:6 }}">
+            <div class="w3 slidein{{ forloop.index | plus:7 }}">
                 <div class="p2 wrapper-horizontal container">
                     <a class="ripple-button-light w10" href="/assets/images/portfolio/{{ image }}" target="_blank">
                         <img class="w10" src="/assets/images/portfolio/{{ image }}">

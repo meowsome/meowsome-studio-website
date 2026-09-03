@@ -8,6 +8,7 @@ dates: {
     released: Jan 2019
 }
 technologies: [Node.js, Express, Handlebars, Socket.io, JavaScript, CSS, Mongoose, MongoDB]
+checkitoutlink: https://tails.club
 links: [
     {
         title: Website,
