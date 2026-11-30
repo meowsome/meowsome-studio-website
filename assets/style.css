@@ -191,6 +191,10 @@ ul li {
     text-align: center;
 }
 
+.w05 {
+    width: 5%;
+}
+
 .w1 {
     width: 10%;
 }
@@ -205,6 +209,10 @@ ul li {
 
 .w4 {
     width: 40%;
+}
+
+.w45 {
+    width: 45%;
 }
 
 .w5 {
@@ -302,7 +310,8 @@ footer {
 }
 
 .foreground.card,
-.projects article {
+.projects article,
+.accent.card {
     margin-bottom: 1em;
 }
 
@@ -329,6 +338,10 @@ img {
 
 .card h4 {
     margin-bottom: 8px;
+}
+
+.card.accent h4 {
+    margin-bottom: 0px;
 }
 
 .project a img {
@@ -644,10 +657,12 @@ a.pill.accent {
         font-size: 40px;
     }
 
+    .w05,
     .w1,
     .w2,
     .w3,
     .w4,
+    .w45,
     .w5,
     .w6,
     .w7,
