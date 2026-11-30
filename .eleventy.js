@@ -14,18 +14,21 @@ module.exports = async function (eleventyConfig) {
 	});
     eleventyConfig.addShortcode("imageUrl", async function (src, alt) {
         // Cache all remote images to be served under local directories when using imageUrl shortcode 
-		let metadata = await Image(src, {
-			formats: ["png"],
-            returnType: "json",
-            cacheOptions: {
-                duration: "30d",
-                directory: ".cache"
-            },
-            outputDir: "./_site/img/",
-            urlPath: "/img/"
-		});
 
-		let data = metadata.png[metadata.png.length - 1];
-		return data.url;
+        if (src) {
+            let metadata = await Image(src, {
+                formats: ["png"],
+                returnType: "json",
+                cacheOptions: {
+                    duration: "30d",
+                    directory: ".cache"
+                },
+                outputDir: "./_site/img/",
+                urlPath: "/img/"
+            });
+
+            let data = metadata.png[metadata.png.length - 1];
+            return data.url;
+        }
 	});
 }
