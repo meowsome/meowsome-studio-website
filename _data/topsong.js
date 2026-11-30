@@ -8,74 +8,43 @@ var discogs = new Discogs({
 
 module.exports = function() {
     // Get song from Last FM first
-    return axios.get("https://ws.audioscrobbler.com/2.0", {
+    return axios.get("https://maloja.meowso.me/apis/mlj_1/top/tracks", {
+        auth: {
+            username: process.env.MALOJA_USERNAME,
+            password: process.env.MALOJA_PASSWORD
+        },
         params: {
-            method: "user.gettoptracks",
-            user: "meowsom3",
-            period: "7day",
-            limit: 1,
-            api_key: process.env.LASTFM,
-            format: "json"
+            in: "thisweek",
+            step: "day",
+            trail: "1"
         }
     }).then(function(response) {
-        if (response.data.toptracks.track.length == 0) {
-            console.log("No result from last fm");
-            return;
+        var song = response.data.list[0].top[0].track;
+
+        var responseData = {
+            artist: song.artists[0]
         }
 
-        var track = response.data.toptracks.track[0];
-        var params = {
-            method: "track.getinfo",
-            api_key: process.env.LASTFM,
-            format: "json"
-        };
-
-        if (track.mbid) {
-            params['mbid'] = track.mbid;
-        } else {
-            params['track'] = track.name;
-            params['artist'] = track.artist.name;
-        }
-
-        // Attempt to find album art from last fm
-        return axios.get("https://ws.audioscrobbler.com/2.0", {
-            params: params
+        // Attempt to find album art from Discogs
+        return discogs.search({
+            query: song.title.replace(/["'()]/g,"") + " " + song.artists[0] // Search with song name
         }).then(function(response) {
-            var song = response.data.track;
-
-            var responseData = {
-                artist: song.artist.name,
-                url: song.url
-            };
-
-            if ('album' in song) {
-                responseData['artwork'] = song.album.image[song.album.image.length - 1]['#text'];
+            if (response.results.length > 0) {
+                responseData['url'] = `https://discogs.com${response.results[0].uri}`;
+                responseData['artwork'] = response.results[0].cover_image;
                 return responseData;
             } else {
-                // Attempt to find album art from Discogs if not found from last fm
-                discogs.search({
-                    query: track.name.replace(/["'()]/g,"") + " " + track.artist.name, // Search with song name with no parantheses
-                    type: 'release'
-                }).then(function(response) {
-                    if (response.results.length > 0) {
-                        responseData['artwork'] = response.results[0].cover_image;
-                    } else {
-                        console.log("No artwork found from Discogs")
-                    }
-
-                    return responseData;
-                }).catch(function(err) {
-                    console.log(err);
-                    console.log("Discogs error");
-                });
+                console.log("No artwork found from Discogs");
+                return null;
             }
-        }, function(err) {
+
+        }).catch(function(err) {
             console.log(err);
-            console.log("Last fm track.getinfo error");
+            console.log("Discogs error");
         });
     }).catch(function(err) {
+        console.log("Maloja API error:");
         console.log(err);
-        console.log("Last fm user.gettoptracks error");
         return;
     });
 }
