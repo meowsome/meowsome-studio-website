@@ -8,18 +8,16 @@ var discogs = new Discogs({
 
 module.exports = function() {
     // Get song from Last FM first
-    return axios.get("https://maloja.meowso.me/apis/mlj_1/top/tracks", {
+    return axios.get("https://maloja.meowso.me/apis/mlj_1/charts/tracks", {
         auth: {
             username: process.env.MALOJA_USERNAME,
             password: process.env.MALOJA_PASSWORD
         },
         params: {
-            in: "thisweek",
-            step: "day",
-            trail: "1"
+            in: "week"
         }
     }).then(function(response) {
-        var song = response.data.list[0].top[0].track;
+        var song = response.data.list[0].track;
 
         var responseData = {
             artist: song.artists[0]
@@ -37,7 +35,7 @@ module.exports = function() {
                 console.log("No artwork found from Discogs");
                 return null;
             }
-
+            
         }).catch(function(err) {
             console.log(err);
             console.log("Discogs error");
