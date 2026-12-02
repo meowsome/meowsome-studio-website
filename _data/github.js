@@ -2,18 +2,13 @@ const axios = require("axios");
 require('dotenv').config();
 
 module.exports = function() {
-    // Get all commits from GitHub
-    return axios.get("https://api.github.com/users/meowsome/events").then(function(response) {
-        var activity = response.data.filter(activity => activity.type == "PushEvent")[0]; // Get the latest commit that I've made
-
-        var repo = activity.repo.name.replace(/^(.*[\\\/])/, '').replace(/_/g," ").replace(/-/g," "); // Remove username from repo, everything before slash, remove dashes and underscores
-
-        var url = "https://github.com/" + activity.repo.name; // Create url for github repo
-
-        // Return commit message, repo name, and url to commit
+    // Get latest repo committed to from GitHub
+    return axios.get("https://api.github.com/users/meowsome/repos?sort=pushed&per_page=1").then(function(response) {
+        var repo = response.data[0];
+        // Return repo name and url to repo
         return {
-            repo: repo,
-            url: url
+            repo: repo.name,
+            url: repo.html_url
         };
     }).catch(function(err) {
         console.log(err);
